@@ -1,0 +1,27 @@
+5.4 Build and Run a Docker Container using MySQL & Execute SQL
+
+Step 1: Pull MySQL Image
+
+docker pull mysql:latest
+
+Step 2: Run MySQL Container
+
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root123 -d -p 3306:3306 mysql:latest
+
+Step 3: If Error (Container Already Exists)
+
+docker rm -f mysql-container
+
+Step 4: Run Container Again (Optional Port Change)
+
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root123 -d -p 3307:3306 mysql:latest
+
+Step 5: Access MySQL Container
+
+docker exec -it mysql-container mysql -u root -p
+
+Enter Password: "root123"
+
+Step 6: Execute SQL Query
+
+SHOW DATABASES;
